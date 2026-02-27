@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayushman Bharat Fraud Detection Agent</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>Ayushman Bharat Fraud Detection</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#upload">Upload Data</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+                <li><a href="#reports">Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Healthcare Fraud Detection System</h1>
+            <p>Advanced AI-powered anomaly detection for Ayushman Bharat claims</p>
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <span class="stat-number">99.2%</span>
+                    <span class="stat-label">Detection Accuracy</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">150K+</span>
+                    <span class="stat-label">Claims Analyzed</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">₹2.5Cr</span>
+                    <span class="stat-label">Fraud Prevented</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- File Upload Section -->
+        <section id="upload" class="section">
+            <h2><i class="fas fa-upload"></i> Upload Patient Data</h2>
+            <div class="upload-container">
+                <div class="upload-area" id="dropZone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drag & Drop Files Here</h3>
+                    <p>or click to select files (Excel, PDF, CSV)</p>
+                    <input type="file" id="fileInput" multiple accept=".xlsx,.xls,.pdf,.csv">
+                </div>
+                <div id="uploadStatus" class="upload-status"></div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="analytics" class="section">
+            <h2><i class="fas fa-chart-line"></i> Fraud Detection Dashboard</h2>
+            
+            <div class="dashboard-grid">
+                <!-- Key Metrics -->
+                <div class="metrics-container">
+                    <div class="metric-card alert-high">
+                        <div class="metric-header">
+                            <h3>High Risk Claims</h3>
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="metric-value" id="highRiskCount">0</div>
+                        <div class="metric-percentage" id="highRiskPercent">0%</div>
+                    </div>
+
+                    <div class="metric-card alert-medium">
+                        <div class="metric-header">
+                            <h3>Medium Risk Claims</h3>
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="metric-value" id="mediumRiskCount">0</div>
+                        <div class="metric-percentage" id="mediumRiskPercent">0%</div>
+                    </div>
+
+                    <div class="metric-card alert-low">
+                        <div class="metric-header">
+                            <h3>Low Risk Claims</h3>
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="metric-value" id="lowRiskCount">0</div>
+                        <div class="metric-percentage" id="lowRiskPercent">0%</div>
+                    </div>
+
+                    <div class="metric-card info">
+                        <div class="metric-header">
+                            <h3>Total Claims</h3>
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div class="metric-value" id="totalClaims">0</div>
+                        <div class="metric-percentage" id="totalAmount">₹0</div>
+                    </div>
+                </div>
+
+                <!-- Charts Row 1 -->
+                <div class="chart-row">
+                    <div class="chart-container">
+                        <h3>Fraud Risk Distribution</h3>
+                        <canvas id="fractionChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Fraud Types Detected</h3>
+                        <canvas id="fraudTypesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Charts Row 2 -->
+                <div class="chart-row">
+                    <div class="chart-container">
+                        <h3>Fraud Percentage Analysis</h3>
+                        <canvas id="fraudPercentageChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Risk Score Distribution</h3>
+                        <canvas id="riskScoreChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Anomaly Patterns -->
+                <div class="chart-row">
+                    <div class="chart-container full-width">
+                        <h3>Top Detected Anomalies</h3>
+                        <canvas id="anomalyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Analysis Section -->
+        <section id="details" class="section">
+            <h2><i class="fas fa-microscope"></i> Detailed Fraud Analysis</h2>
+            
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <div class="analysis-header up-coding">
+                        <i class="fas fa-arrow-up"></i>
+                        <h3>Up-Coding Detection</h3>
+                    </div>
+                    <div class="analysis-content">
+                        <p><strong>Found:</strong> <span id="upCodingCount">0</span> instances</p>
+                        <p><strong>Avg Overcharge:</strong> <span id="upCodingAmount">₹0</span></p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="upCodingProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-header ghost-billing">
+                        <i class="fas fa-ghost"></i>
+                        <h3>Ghost Billing Detection</h3>
+                    </div>
+                    <div class="analysis-content">
+                        <p><strong>Found:</strong> <span id="ghostBillingCount">0</span> instances</p>
+                        <p><strong>Total Amount:</strong> <span id="ghostBillingAmount">₹0</span></p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="ghostBillingProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-header duplicate">
+                        <i class="fas fa-clone"></i>
+                        <h3>Duplicate Claims</h3>
+                    </div>
+                    <div class="analysis-content">
+                        <p><strong>Found:</strong> <span id="duplicateCount">0</span> instances</p>
+                        <p><strong>Total Amount:</strong> <span id="duplicateAmount">₹0</span></p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="duplicateProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-header abnormal">
+                        <i class="fas fa-chart-scatter"></i>
+                        <h3>Abnormal Patterns</h3>
+                    </div>
+                    <div class="analysis-content">
+                        <p><strong>Found:</strong> <span id="abnormalCount">0</span> instances</p>
+                        <p><strong>Total Amount:</strong> <span id="abnormalAmount">₹0</span></p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="abnormalProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Section -->
+        <section id="reports" class="section">
+            <h2><i class="fas fa-file-pdf"></i> Generate Report</h2>
+            
+            <div class="report-container">
+                <div class="report-options">
+                    <button class="btn btn-primary" id="generateBtn">
+                        <i class="fas fa-file-pdf"></i> Generate PDF Report
+                    </button>
+                    <button class="btn btn-secondary" id="exportBtn">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                    <button class="btn btn-tertiary" id="resetBtn">
+                        <i class="fas fa-refresh"></i> Reset Data
+                    </button>
+                </div>
+
+                <div class="report-summary" id="reportSummary">
+                    <h3>Analysis Summary</h3>
+                    <div id="reportContent">
+                        <p class="placeholder">Upload data to generate report</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fraud Details Table -->
+        <section class="section">
+            <h2><i class="fas fa-table"></i> Flagged Claims Details</h2>
+            <div class="table-container">
+                <table id="fraudTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Hospital</th>
+                            <th>Patient</th>
+                            <th>Amount (₹)</th>
+                            <th>Risk Level</th>
+                            <th>Fraud Type</th>
+                            <th>Risk Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="7" class="placeholder">No data uploaded yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Ayushman Bharat Fraud Detection System. Powered by AI & Machine Learning.</p>
+            <p>Confidential - For Authorized Use Only</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

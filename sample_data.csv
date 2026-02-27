@@ -1,0 +1,26 @@
+Claim ID,Hospital,Patient,Amount,Treatment Type,Date
+CLM100001,Apollo Hospital,Patient_0001,85000,General Surgery,2024-01-15
+CLM100002,Fortis Healthcare,Patient_0002,120000,Cardiac Care,2024-01-16
+CLM100003,Max Healthcare,Patient_0003,65000,Orthopedic,2024-01-17
+CLM100004,Manipal Hospitals,Patient_0004,95000,Neurological,2024-01-18
+CLM100005,Acibadem Hospital,Patient_0001,98000,General Surgery,2024-01-19
+CLM100006,Apollo Hospital,Patient_0005,250000,Oncology,2024-01-20
+CLM100007,Medanta,Patient_0006,35000,Pediatrics,2024-01-21
+CLM100008,Asian Hospital,Patient_0007,0,Gynecology,2024-01-22
+CLM100009,Fortis Healthcare,Patient_0008,145000,Trauma Center,2024-01-23
+CLM100010,Max Healthcare,Patient_0002,118000,Cardiac Care,2024-01-24
+CLM100011,Lilavati Hospital,Patient_0009,75000,General Surgery,2024-01-25
+CLM100012,Jaslok Hospital,Patient_0010,110000,Neurological,2024-01-26
+CLM100013,Apollo Hospital,Patient_0011,88000,Orthopedic,2024-01-27
+CLM100014,Fortis Healthcare,Patient_0012,2000,Pediatrics,2024-01-28
+CLM100015,Max Healthcare,Patient_0013,150000,Cardiac Care,2024-01-29
+CLM100016,Manipal Hospitals,Patient_0014,65000,General Surgery,2024-01-30
+CLM100017,Acibadem Hospital,Patient_0015,92000,Gynecology,2024-01-31
+CLM100018,Medanta,Patient_0016,125000,Trauma Center,2024-02-01
+CLM100019,Asian Hospital,Patient_0017,55000,Oncology,2024-02-02
+CLM100020,Lilavati Hospital,Patient_0018,78000,Neurological,2024-02-03
+CLM100021,Jaslok Hospital,Patient_0019,105000,Cardiac Care,2024-02-04
+CLM100022,Apollo Hospital,Patient_0020,420000,Oncology,2024-02-05
+CLM100023,Fortis Healthcare,Patient_0021,45000,Pediatrics,2024-02-06
+CLM100024,Max Healthcare,Patient_0022,68000,Orthopedic,2024-02-07
+CLM100025,Manipal Hospitals,Patient_0023,135000,Cardiac Care,2024-02-08
